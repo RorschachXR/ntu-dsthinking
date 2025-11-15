@@ -1,0 +1,33 @@
+{
+  "PreferredLoginDevice": {
+    "Computer": 0,
+    "Mobile Phone": 1,
+    "Phone": 2
+  },
+  "PreferredPaymentMode": {
+    "CC": 0,
+    "COD": 1,
+    "Cash on Delivery": 2,
+    "Credit Card": 3,
+    "Debit Card": 4,
+    "E wallet": 5,
+    "UPI": 6
+  },
+  "Gender": {
+    "Female": 0,
+    "Male": 1
+  },
+  "PreferedOrderCat": {
+    "Fashion": 0,
+    "Grocery": 1,
+    "Laptop & Accessory": 2,
+    "Mobile": 3,
+    "Mobile Phone": 4,
+    "Others": 5
+  },
+  "MaritalStatus": {
+    "Divorced": 0,
+    "Married": 1,
+    "Single": 2
+  }
+}

@@ -1,0 +1,87 @@
+======================================================================
+FEATURE ENGINEERING REPORT
+E-commerce Customer Churn Prediction
+======================================================================
+
+1. NEW FEATURES CREATED
+----------------------------------------------------------------------
+Total new features: 10
+
+  1. CustomerValueScore - Composite of tenure and cashback
+  2. EngagementScore - Based on app usage and devices
+  3. PurchaseActivityScore - Order count and coupon usage
+  4. RecencyRisk - Time since last order
+  5. AvgOrderValue - Cashback per order
+  6. LoyaltyIndex - Tenure vs recency ratio
+  7. SatisfactionRisk - Inverted satisfaction
+  8. AddressStability - Address change indicator
+  9. WarehouseDistanceRisk - Distance from warehouse
+ 10. GrowthMomentum - Order amount growth
+
+2. FEATURE IMPORTANCE ANALYSIS
+----------------------------------------------------------------------
+Total features analyzed: 28
+Features selected: 25
+Features removed: 3
+
+Top 15 features:
+                    Feature  Importance
+                     Tenure    0.131561
+         CustomerValueScore    0.092656
+               LoyaltyIndex    0.084388
+                   Complain    0.056280
+             CashbackAmount    0.055945
+              AvgOrderValue    0.054768
+            NumberOfAddress    0.039095
+      WarehouseDistanceRisk    0.036825
+            WarehouseToHome    0.036812
+          DaySinceLastOrder    0.036062
+           AddressStability    0.031928
+                RecencyRisk    0.030818
+             GrowthMomentum    0.030213
+OrderAmountHikeFromlastYear    0.029473
+       PreferredPaymentMode    0.024881
+
+3. TRAIN-TEST SPLIT
+----------------------------------------------------------------------
+Training set: 4504 samples (80%)
+Test set: 1126 samples (20%)
+Features: 25
+
+4. CLASS IMBALANCE HANDLING
+----------------------------------------------------------------------
+Original imbalance ratio: 4.94:1
+
+Method: SMOTE (Synthetic Minority Over-sampling Technique)
+Rationale: Best balance between preserving information and achieving class balance
+
+Before SMOTE:
+  Training samples: 4504
+  Class 0 (Retained): 3746 (83.2%)
+  Class 1 (Churned): 758 (16.8%)
+
+After SMOTE:
+  Training samples: 7492
+  Class 0 (Retained): 3746 (50.0%)
+  Class 1 (Churned): 3746 (50.0%)
+  New ratio: 1.00:1
+
+5. OUTPUT FILES
+----------------------------------------------------------------------
+Generated datasets:
+  - X_train.csv, y_train.csv (SMOTE balanced - primary for training)
+  - X_train_original.csv, y_train_original.csv (original imbalanced)
+  - X_test.csv, y_test.csv (test set, original distribution)
+  - selected_features.csv (feature importance ranking)
+
+6. RECOMMENDATIONS FOR MODEL TRAINING
+----------------------------------------------------------------------
+- Use X_train.csv (SMOTE balanced) for training all models
+- Always evaluate on X_test.csv (original distribution) for realistic performance
+- Monitor precision-recall trade-off due to original imbalance
+- Consider business cost of false negatives vs false positives
+- Focus on recall for churn class (minimize missing churners)
+
+======================================================================
+FEATURE ENGINEERING COMPLETED
+======================================================================

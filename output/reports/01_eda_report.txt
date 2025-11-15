@@ -1,0 +1,127 @@
+======================================================================
+EXPLORATORY DATA ANALYSIS REPORT
+E-commerce Customer Churn Prediction
+======================================================================
+
+Generated on: 2025-11-15 18:23:18
+
+======================================================================
+1. DATASET OVERVIEW
+======================================================================
+Total Samples: 5,630
+Total Features: 19
+Churn Rate: 16.84%
+Churned Customers: 948 (16.8%)
+Retained Customers: 4,682 (83.2%)
+
+======================================================================
+2. MISSING VALUES ANALYSIS
+======================================================================
+                    Feature  Missing_Count  Missing_Percentage
+          DaySinceLastOrder            307            5.452931
+OrderAmountHikeFromlastYear            265            4.706927
+                     Tenure            264            4.689165
+                 OrderCount            258            4.582593
+                 CouponUsed            256            4.547069
+             HourSpendOnApp            255            4.529307
+            WarehouseToHome            251            4.458259
+
+======================================================================
+3. NUMERICAL FEATURES STATISTICS
+======================================================================
+            Tenure     CityTier  WarehouseToHome  HourSpendOnApp  NumberOfDeviceRegistered  SatisfactionScore  NumberOfAddress     Complain  OrderAmountHikeFromlastYear   CouponUsed   OrderCount  DaySinceLastOrder  CashbackAmount
+count  5366.000000  5630.000000      5379.000000     5375.000000               5630.000000        5630.000000      5630.000000  5630.000000                  5365.000000  5374.000000  5372.000000        5323.000000     5630.000000
+mean     10.189899     1.654707        15.639896        2.931535                  3.688988           3.066785         4.214032     0.284902                    15.707922     1.751023     3.008004           4.543491      177.223030
+std       8.557241     0.915389         8.531475        0.721926                  1.023999           1.380194         2.583586     0.451408                     3.675485     1.894621     2.939680           3.654433       49.207036
+min       0.000000     1.000000         5.000000        0.000000                  1.000000           1.000000         1.000000     0.000000                    11.000000     0.000000     1.000000           0.000000        0.000000
+25%       2.000000     1.000000         9.000000        2.000000                  3.000000           2.000000         2.000000     0.000000                    13.000000     1.000000     1.000000           2.000000      145.770000
+50%       9.000000     1.000000        14.000000        3.000000                  4.000000           3.000000         3.000000     0.000000                    15.000000     1.000000     2.000000           3.000000      163.280000
+75%      16.000000     3.000000        20.000000        3.000000                  4.000000           4.000000         6.000000     1.000000                    18.000000     2.000000     3.000000           7.000000      196.392500
+max      61.000000     3.000000       127.000000        5.000000                  6.000000           5.000000        22.000000     1.000000                    26.000000    16.000000    16.000000          46.000000      324.990000
+
+======================================================================
+4. CATEGORICAL FEATURES SUMMARY
+======================================================================
+
+PreferredLoginDevice:
+PreferredLoginDevice
+Mobile Phone    2765
+Computer        1634
+Phone           1231
+
+PreferredPaymentMode:
+PreferredPaymentMode
+Debit Card          2314
+Credit Card         1501
+E wallet             614
+UPI                  414
+COD                  365
+CC                   273
+Cash on Delivery     149
+
+Gender:
+Gender
+Male      3384
+Female    2246
+
+PreferedOrderCat:
+PreferedOrderCat
+Laptop & Accessory    2050
+Mobile Phone          1271
+Fashion                826
+Mobile                 809
+Grocery                410
+Others                 264
+
+MaritalStatus:
+MaritalStatus
+Married     2986
+Single      1796
+Divorced     848
+
+======================================================================
+5. CORRELATION WITH CHURN (Top Features)
+======================================================================
+
+Positive Correlation (Higher value = More likely to churn):
+Complain                    0.250188
+NumberOfDeviceRegistered    0.107939
+SatisfactionScore           0.105481
+CityTier                    0.084703
+WarehouseToHome             0.076630
+NumberOfAddress             0.043931
+HourSpendOnApp              0.018675
+
+Negative Correlation (Higher value = Less likely to churn):
+CouponUsed                    -0.008264
+OrderAmountHikeFromlastYear   -0.010058
+OrderCount                    -0.028697
+CashbackAmount                -0.154118
+DaySinceLastOrder             -0.160757
+Tenure                        -0.349408
+
+======================================================================
+6. KEY INSIGHTS
+======================================================================
+
+Top 3 Features Positively Correlated with Churn:
+  - Complain: 0.250
+  - NumberOfDeviceRegistered: 0.108
+  - SatisfactionScore: 0.105
+
+Top 3 Features Negatively Correlated with Churn:
+  - CouponUsed: -0.008
+  - OrderAmountHikeFromlastYear: -0.010
+  - OrderCount: -0.029
+
+======================================================================
+7. DATA QUALITY NOTES
+======================================================================
+- Class Imbalance: The dataset shows class imbalance with 83.2% retained vs 16.8% churned
+- Missing Data: 7 features have missing values
+- Data types: Mix of numerical and categorical features
+- Recommendation: Consider SMOTE or class weights for handling imbalance
+
+======================================================================
+END OF REPORT
+======================================================================

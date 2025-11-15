@@ -1,0 +1,132 @@
+======================================================================
+XGBOOST MODEL REPORT
+E-commerce Customer Churn Prediction
+======================================================================
+
+Generated on: 2025-11-15 18:53:42
+
+======================================================================
+1. MODEL CONFIGURATION
+======================================================================
+Algorithm: XGBoost (Extreme Gradient Boosting)
+
+Hyperparameters:
+  - n_estimators: 200
+  - max_depth: 6
+  - learning_rate: 0.1
+  - subsample: 0.8
+  - colsample_bytree: 0.8
+  - min_child_weight: 3
+  - gamma: 0.1
+  - reg_alpha: 0.1
+  - reg_lambda: 1.0
+  - random_state: 42
+  - n_jobs: -1
+  - eval_metric: logloss
+
+Training time: 0.35 seconds
+
+======================================================================
+2. MODEL PERFORMANCE
+======================================================================
+
+Test Set Performance:
+  - Accuracy:  0.9689
+  - Precision: 0.9330
+  - Recall:    0.8789 ⭐ KEY METRIC
+  - F1-Score:  0.9051
+  - AUC-ROC:   0.9936
+
+======================================================================
+3. COMPARISON WITH RANDOM FOREST
+======================================================================
+
+Metric          Random Forest   XGBoost         Change         
+------------------------------------------------------------
+Accuracy        0.9414          0.9689           +2.75%
+Precision       0.8100          0.9330          +12.30%
+Recall          0.8526          0.8789           +2.63%
+F1-Score        0.8308          0.9051           +7.44%
+AUC-ROC         0.9823          0.9936           +1.13%
+
+======================================================================
+4. CONFUSION MATRIX
+======================================================================
+
+XGBoost:
+                Predicted
+                Retained  Churned
+Actual Retained    924      12
+Actual Churned      23     167
+
+Random Forest:
+                Predicted
+                Retained  Churned
+Actual Retained    898      38
+Actual Churned      28     162
+
+======================================================================
+5. BUSINESS IMPACT
+======================================================================
+
+XGBoost:
+  - Churn Detection Rate: 87.9%
+  - Captured Churners: 167/190
+  - Missed Opportunities: 23 customers
+
+Random Forest:
+  - Churn Detection Rate: 85.3%
+  - Captured Churners: 162/190
+  - Missed Opportunities: 28 customers
+
+======================================================================
+6. FEATURE IMPORTANCE (TOP 15)
+======================================================================
+
+                 Feature  Importance
+                  Tenure    0.189599
+                Complain    0.082709
+NumberOfDeviceRegistered    0.081766
+      CustomerValueScore    0.051422
+        AddressStability    0.050628
+              OrderCount    0.045715
+        PreferedOrderCat    0.045261
+       SatisfactionScore    0.040644
+                CityTier    0.038179
+       DaySinceLastOrder    0.035829
+             RecencyRisk    0.035807
+        SatisfactionRisk    0.035090
+         NumberOfAddress    0.034443
+    PreferredLoginDevice    0.027981
+            LoyaltyIndex    0.024489
+
+======================================================================
+7. KEY FINDINGS
+======================================================================
+
+✓ XGBoost shows superior performance over Random Forest
+  - AUC improvement: 1.13%
+  - Better churn detection: +2.63% recall
+
+Model Strengths:
+  - Strong AUC-ROC of 0.994 indicates excellent discrimination
+  - Recall of 0.879 captures majority of churning customers
+  - Gradient boosting provides better generalization
+
+======================================================================
+8. RECOMMENDATIONS
+======================================================================
+
+Model Selection:
+  - Recommend XGBoost as primary model for production
+
+Next Steps:
+  1. Implement deep learning models (MLP, TabNet)
+  2. Perform hyperparameter tuning (Bayesian Optimization)
+  3. Add SHAP analysis for model interpretability
+  4. Develop customer retention strategies based on predictions
+  5. Create interactive dashboard for business users
+
+======================================================================
+END OF REPORT
+======================================================================

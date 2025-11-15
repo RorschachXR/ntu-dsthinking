@@ -1,0 +1,130 @@
+======================================================================
+DATA PREPROCESSING REPORT
+E-commerce Customer Churn Prediction
+======================================================================
+
+1. DATASET INFORMATION
+----------------------------------------------------------------------
+Original dataset: 5630 rows × 20 columns
+Processed dataset: 5630 rows × 20 columns
+No rows removed during preprocessing
+
+2. MISSING VALUE HANDLING
+----------------------------------------------------------------------
+Features with missing values:
+  - Tenure: 264 (4.69%)
+  - WarehouseToHome: 251 (4.46%)
+  - HourSpendOnApp: 255 (4.53%)
+  - OrderAmountHikeFromlastYear: 265 (4.71%)
+  - CouponUsed: 256 (4.55%)
+  - OrderCount: 258 (4.58%)
+  - DaySinceLastOrder: 307 (5.45%)
+
+Imputation Method:
+  - Numerical: Median imputation
+  - Categorical: Mode imputation
+
+3. OUTLIER HANDLING
+----------------------------------------------------------------------
+Outliers detected and handled:
+  - Tenure: 4 outliers (0.07%)
+  - WarehouseToHome: 2 outliers (0.04%)
+  - HourSpendOnApp: 6 outliers (0.11%)
+  - NumberOfDeviceRegistered: 397 outliers (7.05%)
+  - NumberOfAddress: 4 outliers (0.07%)
+  - OrderAmountHikeFromlastYear: 33 outliers (0.59%)
+  - CouponUsed: 629 outliers (11.17%)
+  - OrderCount: 703 outliers (12.49%)
+  - DaySinceLastOrder: 62 outliers (1.10%)
+  - CashbackAmount: 438 outliers (7.78%)
+
+Method: Winsorization (capped at IQR boundaries)
+
+4. FEATURE ENCODING
+----------------------------------------------------------------------
+Encoded 5 categorical features:
+
+PreferredLoginDevice:
+  Computer -> 0
+  Mobile Phone -> 1
+  Phone -> 2
+
+PreferredPaymentMode:
+  CC -> 0
+  COD -> 1
+  Cash on Delivery -> 2
+  Credit Card -> 3
+  Debit Card -> 4
+  E wallet -> 5
+  UPI -> 6
+
+Gender:
+  Female -> 0
+  Male -> 1
+
+PreferedOrderCat:
+  Fashion -> 0
+  Grocery -> 1
+  Laptop & Accessory -> 2
+  Mobile -> 3
+  Mobile Phone -> 4
+  Others -> 5
+
+MaritalStatus:
+  Divorced -> 0
+  Married -> 1
+  Single -> 2
+
+5. FEATURE SCALING
+----------------------------------------------------------------------
+Scaled 13 numerical features
+Method: StandardScaler (mean=0, std=1)
+
+Scaled features:
+  - Tenure
+  - CityTier
+  - WarehouseToHome
+  - HourSpendOnApp
+  - NumberOfDeviceRegistered
+  - SatisfactionScore
+  - NumberOfAddress
+  - Complain
+  - OrderAmountHikeFromlastYear
+  - CouponUsed
+  - OrderCount
+  - DaySinceLastOrder
+  - CashbackAmount
+
+6. FINAL FEATURE SET
+----------------------------------------------------------------------
+Total features: 18
+Feature list:
+   1. Tenure
+   2. CityTier
+   3. WarehouseToHome
+   4. HourSpendOnApp
+   5. NumberOfDeviceRegistered
+   6. SatisfactionScore
+   7. NumberOfAddress
+   8. Complain
+   9. OrderAmountHikeFromlastYear
+  10. CouponUsed
+  11. OrderCount
+  12. DaySinceLastOrder
+  13. CashbackAmount
+  14. PreferredLoginDevice
+  15. PreferredPaymentMode
+  16. Gender
+  17. PreferedOrderCat
+  18. MaritalStatus
+
+7. OUTPUT FILES
+----------------------------------------------------------------------
+Generated files:
+  - data/processed/ecommerce_churn_processed.csv
+  - data/processed/feature_names.csv
+  - data/processed/encoding_mappings.json
+
+======================================================================
+PREPROCESSING COMPLETED SUCCESSFULLY
+======================================================================

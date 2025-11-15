@@ -1,0 +1,132 @@
+======================================================================
+RANDOM FOREST MODEL REPORT
+E-commerce Customer Churn Prediction
+======================================================================
+
+Generated on: 2025-11-15 18:47:40
+
+======================================================================
+1. MODEL CONFIGURATION
+======================================================================
+Algorithm: Random Forest Classifier
+
+Hyperparameters:
+  - n_estimators: 100
+  - max_depth: 15
+  - min_samples_split: 10
+  - min_samples_leaf: 4
+  - random_state: 42
+  - n_jobs: -1
+
+Training time: 0.16 seconds
+
+======================================================================
+2. DATASET INFORMATION
+======================================================================
+Training samples: 7492 (SMOTE balanced)
+Test samples: 1126 (original distribution)
+Number of features: 25
+
+Training set distribution:
+  - Retained: 3746 (50.0%)
+  - Churned: 3746 (50.0%)
+
+Test set distribution:
+  - Retained: 936 (83.1%)
+  - Churned: 190 (16.9%)
+
+======================================================================
+3. MODEL PERFORMANCE
+======================================================================
+
+Training Set:
+  - Accuracy:  0.9889
+  - Precision: 0.9857
+  - Recall:    0.9923
+  - F1-Score:  0.9890
+  - AUC-ROC:   0.9996
+
+Test Set (Primary Evaluation):
+  - Accuracy:  0.9414
+  - Precision: 0.8100
+  - Recall:    0.8526 ⭐ KEY METRIC
+  - F1-Score:  0.8308
+  - AUC-ROC:   0.9823
+
+======================================================================
+4. CONFUSION MATRIX (TEST SET)
+======================================================================
+
+                Predicted
+                Retained  Churned
+Actual Retained    898      38
+Actual Churned      28     162
+
+Interpretation:
+  - True Negatives (TN): 898 - Correctly predicted retained
+  - False Positives (FP): 38 - Incorrectly predicted as churned
+  - False Negatives (FN): 28 - Missed churned customers ⚠️
+  - True Positives (TP): 162 - Correctly predicted churned ✓
+
+======================================================================
+5. FEATURE IMPORTANCE
+======================================================================
+
+Top 15 features:
+                 Feature  Importance
+                  Tenure    0.177110
+      CustomerValueScore    0.102993
+            LoyaltyIndex    0.091805
+                Complain    0.063826
+       DaySinceLastOrder    0.045126
+             RecencyRisk    0.039915
+        AddressStability    0.039196
+NumberOfDeviceRegistered    0.038529
+           AvgOrderValue    0.035956
+          CashbackAmount    0.035156
+         NumberOfAddress    0.034861
+       SatisfactionScore    0.033617
+        SatisfactionRisk    0.031368
+         WarehouseToHome    0.027403
+   WarehouseDistanceRisk    0.026513
+
+======================================================================
+6. KEY INSIGHTS
+======================================================================
+
+Business Metrics:
+  - Churn Detection Rate: 85.3%
+    (Captured 162 out of 190 churning customers)
+  - False Alarm Rate: 4.1%
+    (38 retained customers misclassified as churning)
+  - Missed Opportunities: 28 customers
+
+Model Strengths:
+  - AUC-ROC of 0.982 indicates good discrimination ability
+  - Recall of 0.853 shows 85.3% of churners detected
+  - Top features align with business intuition (Tenure, Value, Loyalty)
+
+Areas for Improvement:
+  - Consider advanced models (XGBoost, Deep Learning) for better performance
+  - Explore threshold tuning to balance precision-recall trade-off
+
+======================================================================
+7. RECOMMENDATIONS
+======================================================================
+
+For Business Teams:
+  1. Focus retention efforts on customers with churn probability > 0.5
+  2. Pay special attention to: low tenure, high complaints, low engagement
+  3. Implement early warning system for at-risk customers
+  4. Design targeted campaigns based on top risk factors
+
+For Further Model Development:
+  1. Experiment with XGBoost and LightGBM for better performance
+  2. Implement deep learning models (MLP, TabNet)
+  3. Conduct hyperparameter tuning (GridSearch/Bayesian)
+  4. Add SHAP values for better model explainability
+  5. Test different decision thresholds for business requirements
+
+======================================================================
+END OF REPORT
+======================================================================
